@@ -38,8 +38,6 @@ Write-Host "[Haizhu Windows Packager] 2/6 Publishing Native C#/.NET WebView2 Des
 & dotnet publish 'desktop/windows/Cage.Windows.csproj' -c Release -r win-x64 --self-contained true `
   -p:EnableWindowsTargeting=true `
   -p:PublishSingleFile=true `
-  -p:RestorePackagesWithLockFile=false `
-  -p:RestoreLockedMode=false `
   "-p:Version=$numericVersion" `
   "-p:InformationalVersion=$version" `
   -o $appDir
@@ -150,8 +148,6 @@ New-Item -ItemType Directory -Path $armRes -Force | Out-Null
 & dotnet publish 'desktop/windows/Cage.Windows.csproj' -c Release -r win-arm64 --self-contained true `
   -p:EnableWindowsTargeting=true `
   -p:PublishSingleFile=true `
-  -p:RestorePackagesWithLockFile=false `
-  -p:RestoreLockedMode=false `
   "-p:Version=$numericVersion" `
   "-p:InformationalVersion=$version" `
   -o $armStage

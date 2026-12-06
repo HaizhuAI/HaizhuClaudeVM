@@ -16,6 +16,8 @@ tags="yq_noxml,yq_nolua,yq_noini,yq_nohcl,yq_notoml,yq_noprops,yq_nocsv,yq_nouri
 ldflags="-s -w -X github.com/Lee-xeo/Claude-Cage/internal/version.Version=${version} -X github.com/lima-vm/lima/v2/pkg/version.Version=${lima_ver}"
 
 export MACOSX_DEPLOYMENT_TARGET=14.0
+# Prevent Spotlight indexing on macOS CI runners from locking temporary DMG mounts ("Resource busy")
+sudo mdutil -a -i off >/dev/null 2>&1 || true
 dist_dir="$PWD/_output/dist"
 mkdir -p "$dist_dir" _output/macos-work
 
