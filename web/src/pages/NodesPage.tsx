@@ -255,7 +255,7 @@ export function NodesPage({
         />
       ) : (
         <div className="surface rounded-2xl overflow-x-auto">
-          <table className="w-full text-xs text-left">
+          <table className="w-full min-w-[860px] text-xs text-left">
             <thead className="border-b border-[var(--border-subtle)] text-[var(--text-muted)] bg-[var(--bg-elevated)]/40">
               <tr>
                 <th className="px-4 py-3 font-medium">节点名称</th>

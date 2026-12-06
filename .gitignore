@@ -30,6 +30,7 @@ web/dist/*
 # Frontend dependencies
 web/node_modules/
 web/.vite/
+web/*.tsbuildinfo
 npm-debug.log*
 pnpm-debug.log*
 
