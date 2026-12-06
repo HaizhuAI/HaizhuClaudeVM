@@ -164,6 +164,8 @@ export function HaizhuStudio({ onBack }) {
       setBoxes(bx.items || []);
       setNodes(nd.items || []);
       setSshHosts(sh.items || []);
+      const firstAudited = (sh.items || []).find((x) => x.last_audit);
+      if (firstAudited) setActiveAuditHost((prev) => prev || firstAudited);
     } catch (e) {
       setNotice("读取 Haizhu 控制台数据失败: " + e.message);
     }
@@ -989,6 +991,11 @@ export function HaizhuStudio({ onBack }) {
                             })}>
                               <ShieldCheck size={13} /> 14 项深度体检
                             </button>
+                            {h.last_audit && (
+                              <button type="button" className="hz-btn" onClick={() => { setActiveAuditHost(h); setFixPreview(null); }}>
+                                查看报告
+                              </button>
+                            )}
                             <button type="button" className="hz-btn" disabled={busy} onClick={() => runOp(`远端安装 Claude Code (${h.name})`, async () => {
                               const r = await api(`/haizhu/ssh/${h.id}/claude/install`, { method: "npm" });
                               return `Claude Code 安装完成：${r.status?.claude_version || "已执行"}`;

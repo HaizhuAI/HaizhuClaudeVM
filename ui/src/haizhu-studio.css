@@ -159,11 +159,12 @@
 
 .hz-field input,
 .hz-field select,
-.hz-field textarea {
+.hz-field textarea,
+.hz-table select {
   padding: 7px 10px;
   border-radius: 7px;
-  border: 1px solid var(--line, rgba(148, 163, 184, 0.28));
-  background: var(--bg, rgba(15, 23, 42, 0.55));
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.35));
+  background: var(--surface, #ffffff);
   color: var(--ink, inherit);
   font-size: 13px;
   font-family: inherit;

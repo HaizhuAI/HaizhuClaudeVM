@@ -11,6 +11,10 @@
   <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="license" />
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/03-vm-matrix-linux-windows.png" alt="HaizhuClaudeVM 多国纯净 VM 魔盒与 SSH 审计工作台总览" width="100%" />
+</p>
+
 ---
 
 ## 零、全平台客户端下载（Windows / macOS / Linux）
@@ -31,7 +35,73 @@
 
 ---
 
-## 一、项目定位与核心能力
+## 一、界面预览与项目内功能图文介绍
+
+以下为 **HaizhuClaudeVM (`v1.0.10bate`)** 从首次启动引导首页、统一隔离工作台到项目内四大核心控制模块的实机高清界面说明：
+
+### 1. 首次启动首页 — 纯净系统选择与初始化引导向导
+
+首次打开客户端时进入三步引导向导（**系统与存储 → 网络代理 → 安装与检查**）：
+- **解锁多发行版纯净系统**：不再局限于单一固定镜像，可直接下拉选择 `Debian 13 (Trixie)`、`Debian 12`、`Ubuntu 24.04 / 22.04 LTS`、`Fedora 42`、`Rocky Linux 9.5`、`Arch Linux` 或 `Alpine Linux 3.21 (~65MB 极速版)`。
+- **自定义数据目录与快速跳转**：支持自由指定镜像缓存与虚拟磁盘存储磁盘路径；若需直接多开独立指纹 Linux / 多国语言 Windows 虚拟机或托管自有远程 SSH 云主机，点击右上角或卡片内 **「打开多国 VM 魔盒 & Windows / SSH 中心」** 即可一键直达。
+
+![首次启动首页 — 纯净环境初始化引导向导](docs/screenshots/01-home-onboarding.png)
+
+---
+
+### 2. 主工作台首页 — 统一隔离控制台与多账号安全底座
+
+进入工作台主页后，左侧导航栏与底部环境状态栏汇聚全部日常操作入口：
+- **原版隔离能力完整继承**：内置隔离 `SSH` 终端、防指纹泄露托管 `浏览器`、`Claude Desktop` 远程桌面、`Claude 账号管理`（支持多账号快速切换与配额组织）、扩展插件及 `Tailscale` 私有组网。
+- **深度魔改扩展入口**：侧边栏常驻 **「多国 VM 魔盒 & SSH 体检」** 核心模块；底部状态栏实时监控 **网络检查状态、指定代理出口归属、环境自动时区同步与链路延迟**。
+
+![主工作台首页 — 统一隔离控制台全景](docs/screenshots/02-main-workbench.png)
+
+---
+
+### 3. 多国纯净 VM 魔盒中心 — Linux & 多语言 Windows 11 双栈沙盒
+
+参照 AdsPower 指纹浏览器的「一环境一代理一指纹」矩阵理念，将其下沉至 **真实 QEMU 硬件虚拟化层**：
+- **五大全局指标看板**：顶部实时汇总运行中的隔离 VM 数量、内置纯净系统镜像与缓存状态、在线出口代理节点数、托管 SSH 服务器平均合规分以及内置的 **36 个国家/时区原生系统预设库**。
+- **Linux + Windows 11 无人值守双栈创建**：支持一键切换 Linux（`NoCloud` 秒级注入）与 **Windows 11 24H2 / Windows 10 LTSC / Server 2025 多国语言原生版本**（支持选择 `ja-JP 日本語`、`en-US`、`ko-KR`、`zh-TW`、`de-DE` 等 10 国 SKU，自动挂载签名 `VirtIO` 驱动并生成 `Autounattend.xml` 应答光盘），同时支持填入自定义 ISO / QCOW2 直链。
+- **确定性硬件指纹与物理零泄露**：每个魔盒独立生成契合目标地区的自然主机名（如 `shibuya-48`、`DESKTOP-8K2M9Q1`）、独立虚拟网卡 MAC、`machine-id`、系统语言与键盘布局；网络层强制启用 `restrict=on` 断流锁死保护，100% 杜绝绕过代理节点的物理直连泄露，并支持一键克隆、地区同步与串口/无人值守配置查看。
+
+![多国纯净 VM 魔盒矩阵 — Linux 与多国语言 Windows 双栈](docs/screenshots/03-vm-matrix-linux-windows.png)
+
+---
+
+### 4. 全球系统镜像源中心 — 各国官方纯净源切换与断点续传校验
+
+专为跨地区沙盒部署打造的 **官方纯净系统镜像仓库 + 自定义镜像拉取器**：
+- **内置全球高速镜像站切换**：涵盖 `Alpine 3.21`、`Debian 13/12`、`Ubuntu 24.04/22.04`、`Fedora 42`、`Rocky 9.5`、`Arch` 及多语言 `Windows` 镜像，可按宿主机所在位置自由切换官方全球 CDN、美国、德国、日本及国内高校镜像源。
+- **自定义镜像源导入**：底部支持填入任意第三方 HTTPS/HTTP `.iso` / `.qcow2` / `.raw` 下载直链或服务器本地镜像路径，内置 **HTTP `Range` 断点续传、实时速率进度条与 SHA256 / SHA512 强校验**。
+
+![全球纯净版系统镜像源与自动拉取中心](docs/screenshots/04-global-os-images.png)
+
+---
+
+### 5. 出口代理节点与 GeoIP 策略中心 — 多协议解析与原生地区自动映射
+
+打通「代理节点出口 IP」与「客机操作系统本地化」之间的自动化闭环：
+- **全协议批量解析**：支持一键导入机场/自建订阅链接，或批量粘贴 `VLESS (Reality/XTLS/WS/gRPC)`、`VMess`、`Trojan`、`Shadowsocks`、`Hysteria2`、`TUIC`、`SOCKS5`、`HTTP`、`WireGuard`、`Clash YAML` 与 `sing-box JSON`。
+- **真实出口 GeoIP 与住宅属性探测**：一键实测每个节点的真实出口公网 IP、所在国家与城市、IANA 时区、ASN 运营商及 **住宅 (`residential`) / 家宽 (`isp`) / 机房 (`datacenter`)** 标签；支持一键预览并生成对应的零泄露 `Mihomo` 与 `nftables` 防火墙规则。
+
+![多协议代理节点导入与出口 GeoIP 策略中心](docs/screenshots/05-proxy-geoip-nodes.png)
+
+---
+
+### 6. 自有 SSH 服务器托管中心 — Claude 一键安装、14 项深度体检与快照一键修复
+
+针对用户已有的远程 Linux 云服务器，提供从 Claude 部署到环境伪装治理的一站式运维面板：
+- **远程 Claude Code 托管与 Web 终端**：支持密码、Ed25519/RSA 私钥、`~/.ssh/config` 批量读取及 Cloudflare Access `ProxyCommand` 隧道接入；支持远端 **一键安装/升级 Node.js 22 + Claude Code CLI**，并内置 `@xterm/xterm` 网页交互式 SSH 终端。
+- **Claude-Cage 同款 14 项指纹一致性审计**：逐项核验服务器出口 IP 归属、IPv6 旁路泄露、DNS 防污染、系统 IANA 时区（如自动识别出东八区时区与北美出口 IP 的 16 小时时差冲突）、NTP 时钟漂移、`LANG` 与 `LC_*` 区域语言、CJK 字体排他性、键盘布局、去云厂商模板主机名、当前 SSH 会话防断连白名单、WebRTC 防漏策略、Node.js `Intl` 指纹与 Anthropic API TLS 连通性。
+- **Dry-Run 预览与快照级无损一键修复**：修复前可预览完整 Shell 脚本；点击 **「一键对齐修复全部不一致项（自动创建回滚快照）」** 后，系统先在 `/var/backups/haizhu-claude-vm/<snapshot-id>/` 自动备份原始系统配置并生成 `restore.sh`，再将时区、Locale、字体、IPv6 防漏等一键对齐至目标出口国家，随时支持一键无损回滚。
+
+![自有 SSH 云服务器 Claude 部署与 14 项环境体检一键修复](docs/screenshots/06-ssh-audit-remediation.png)
+
+---
+
+## 二、项目定位与核心能力
 
 **HaizhuClaudeVM** 是在开源项目 **[Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage)** 轻量化零泄露虚拟机架构基础上，融合 **AdsPower 多环境指纹浏览器** 的独立环境矩阵思想与 **QEMU / Lima 跨平台虚拟化技术** 深度魔改定制而成的 **Claude 多账号隔离沙盒与远程服务器环境治理系统**（初始版本：`1.0.10bate`）。
 
@@ -65,7 +135,7 @@
 
 ---
 
-## 二、系统架构图
+## 三、系统架构图
 
 ```mermaid
 flowchart TB
@@ -102,7 +172,7 @@ flowchart TB
 
 ---
 
-## 三、快速开始（构建与运行）
+## 四、快速开始（构建与运行）
 
 ### 1. 环境依赖
 
@@ -140,7 +210,7 @@ node scripts/build-haizhu.mjs --cross-windows
 
 ---
 
-## 四、命令行与 Web 控制台使用指南
+## 五、命令行与 Web 控制台使用指南
 
 ### 1. 启动统一图形工作台 / API 控制台
 
@@ -213,7 +283,7 @@ node scripts/build-haizhu.mjs --cross-windows
 
 ---
 
-## 五、目录结构说明
+## 六、目录结构说明
 
 | 路径 | 说明 |
 | :--- | :--- |
@@ -231,7 +301,7 @@ node scripts/build-haizhu.mjs --cross-windows
 
 ---
 
-## 六、云主机实机构建与多系统引导验证记录
+## 七、云主机实机构建与多系统引导验证记录
 
 本项目已在云端 Ubuntu 24.04 (`x86_64`, `QEMU 8.2.2 + OVMF UEFI`) 环境完成全链路交叉编译、官方镜像自动拉取与真实客机沙盒引导实测：
 
@@ -249,7 +319,7 @@ node scripts/build-haizhu.mjs --cross-windows
 
 ---
 
-## 七、开源致谢与许可证
+## 八、开源致谢与许可证
 
 本项目基于 **MIT License** 开源（详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）：
 - 致谢上游项目 **[Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage)** 与 **agent-vm**（Copyright (c) 2026 Sylvain Zimmer & Claude Cage contributors）。
