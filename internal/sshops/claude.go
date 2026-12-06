@@ -2,6 +2,7 @@ package sshops
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -246,18 +247,15 @@ func ConfigureClaude(ctx context.Context, conn *Connection, input ClaudeConfigIn
 	if err != nil {
 		return "", err
 	}
-	if err := conn.WriteFile(ctx, "$HOME/.claude/settings.json", string(encoded)+"\n", "0600", false); err != nil {
-		// Expand $HOME explicitly when double-quoted in WriteFile.
-		homeRes, _ := conn.Run(ctx, `printf '%s' "$HOME"`)
-		home := strings.TrimSpace(homeRes.Stdout)
-		if home == "" {
-			return "", err
-		}
-		if err2 := conn.WriteFile(ctx, home+"/.claude/settings.json", string(encoded)+"\n", "0600", false); err2 != nil {
-			return "", err2
-		}
+	homeRes, err := conn.Run(ctx, `printf '%s' "$HOME"`)
+	if err != nil || strings.TrimSpace(homeRes.Stdout) == "" {
+		return "", fmt.Errorf("resolve remote HOME: %w", err)
 	}
-	return "已安全写入 ~/.claude/settings.json (权限 0600)", nil
+	target := strings.TrimRight(strings.TrimSpace(homeRes.Stdout), "/") + "/.claude/settings.json"
+	if err := conn.WriteFile(ctx, target, string(encoded)+"\n", "0600", false); err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("已安全写入 %s (权限 0600)", target), nil
 }
 
 // DeployProxyConfig pushes a safe loopback Mihomo/sing-box proxy config + claude-proxied wrapper
@@ -344,27 +342,9 @@ func parseKV(s string) map[string]string {
 }
 
 func decodeB64(s string) ([]byte, error) {
-	return base64StdDecode(strings.TrimSpace(s))
-}
-
-func base64StdDecode(s string) ([]byte, error) {
+	s = strings.TrimSpace(s)
 	if mod := len(s) % 4; mod != 0 {
 		s += strings.Repeat("=", 4-mod)
 	}
-	out := make([]byte, len(s))
-	n, err := base64DecodeRaw(out, []byte(s))
-	return out[:n], err
-}
-
-func base64DecodeRaw(dst, src []byte) (int, error) {
-	b, err := json.Marshal(string(src))
-	if err != nil {
-		return 0, err
-	}
-	var dec []byte
-	if err := json.Unmarshal(b, &dec); err != nil {
-		return 0, err
-	}
-	copy(dst, dec)
-	return len(dec), nil
+	return base64.StdEncoding.DecodeString(s)
 }
