@@ -1,16 +1,27 @@
-package haizhuclaudevm
+// Package agentvm holds the files of this repository the binary embeds.
+package agentvm
 
-import (
-	"embed"
-	"io/fs"
-)
+import _ "embed"
 
-// WebDistFS holds the compiled frontend SPA built from web/.
+// CageVersion is the default version for source builds without linker flags.
+// Release builds may override internal/version.Version explicitly.
 //
-//go:embed all:web/dist
-var WebDistFS embed.FS
+//go:embed VERSION
+var CageVersion string
 
-// DistSubFS returns the embedded web/dist subtree ready for http.FileServer.
-func DistSubFS() (fs.FS, error) {
-	return fs.Sub(WebDistFS, "web/dist")
-}
+// SetupScript provisions the base VM: `agent-vm setup` runs it in the guest,
+// after the choices as export lines.
+//
+//go:embed agent-vm.setup.sh
+var SetupScript string
+
+// The license of agent-vm, the notice about third_party/, and the licenses of
+// what the binary is built from (scripts/licenses): `agent-vm licenses`.
+var (
+	//go:embed LICENSE
+	License string
+	//go:embed NOTICE
+	Notice string
+	//go:embed THIRD_PARTY_LICENSES
+	ThirdPartyLicenses string
+)
