@@ -33,6 +33,7 @@ import { ProjectAppearanceDialog, ProjectIcon } from "./project-appearance";
 import { WorkspaceTabs } from "./workspace-tabs";
 import { SESSION_PREVIEW_LIMIT, previewSessionRows, projectSessionRows, sessionKey, unassignedTerminalTabs } from "./session-order.mjs";
 import { AccountMenu } from "./account";
+import { ThemeQuickSwitch } from "./theme-quick-switch";
 import { useSSHNavigation } from "./remote-hosts";
 import { useTranslation } from "./interface-language.mjs";
 
@@ -725,6 +726,7 @@ export function WorkspaceSidebar({
         </button>
         <div className="sidebar-footer-actions">
           <AccountMenu onSettings={onSettings} onConfirm={onAccountConfirm} onStatus={onAccountStatus} busy={busy} />
+          <ThemeQuickSwitch iconOnly />
           <button className="icon-button" aria-label={tr("设置")} title={`${tr("设置")} ${shortcut("⌘,")}`} onClick={() => onSettings("keyboard")}><Settings size={17} /></button>
           {updateAction}
         </div>

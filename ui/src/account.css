@@ -3,9 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background:
-    radial-gradient(60% 42% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 72%),
-    var(--paper);
+  background: var(--paper);
   color: var(--ink);
   padding: 24px;
   overflow: auto;

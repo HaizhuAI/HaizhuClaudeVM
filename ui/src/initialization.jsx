@@ -23,6 +23,7 @@ import logo from "./logo.png";
 import "./initialization.css";
 import { useTranslation } from "./interface-language.mjs";
 import { LanguageSettings } from "./language-settings";
+import { ThemeQuickSwitch } from "./theme-quick-switch";
 
 const steps = [["system", "系统与存储"], ["proxy", "网络代理"], ["install", "安装与检查"]];
 
@@ -31,12 +32,13 @@ function InitializationFrame({ children, onToggleStudio, studioOpen }) {
   return <main className="initialization">
     <header className="initialization-brand">
       <img src={logo} alt="" /><strong>HaizhuClaudeVM</strong><span>{tr("首次设置 · v1.0.10bate")}</span>
-      <div className="startup-language-slot" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div className="startup-language-slot" style={{ display: "flex", alignItems: "center", gap: 10 }}>
         {onToggleStudio && (
           <button type="button" className="text-button" onClick={onToggleStudio}>
             {studioOpen ? "返回引导向导" : "多国 VM 魔盒 & SSH 中心"}
           </button>
         )}
+        <ThemeQuickSwitch />
         <LanguageSettings compact />
       </div>
     </header>

@@ -1,14 +1,19 @@
-# HaizhuClaudeVM (`v1.0.10bate`)
+<p align="center">
+  <img src="docs/logo.png" width="88" height="88" alt="HaizhuClaudeVM Logo" />
+</p>
+
+<h1 align="center">HaizhuClaudeVM (<code>v1.0.10bate</code>)</h1>
 
 <p align="center">
   <strong>基于 <a href="https://github.com/Lee-xeo/Claude-Cage">Claude-Cage</a> 深度定制的多国纯净版虚拟机沙盒 · 指纹隔离魔盒 · SSH 服务器 Claude 一致性审计与一键修复平台</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.0.10bate-d97757?style=flat-square" alt="version" />
-  <img src="https://img.shields.io/badge/Host%20%26%20Guest-Linux%20%7C%20Windows%20%7C%20macOS-0ea5e9?style=flat-square" alt="platforms" />
-  <img src="https://img.shields.io/badge/Network-Zero--Leak%20Fail--Closed-10b981?style=flat-square" alt="network" />
-  <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="license" />
+  <img src="https://img.shields.io/badge/Version-1.0.10bate-0d0d0d?style=flat-square" alt="version" />
+  <img src="https://img.shields.io/badge/Theme-Pure%20White%20%7C%20Light%20%7C%20Dark-525252?style=flat-square" alt="theme" />
+  <img src="https://img.shields.io/badge/Host%20%26%20Guest-Linux%20%7C%20Windows%20%7C%20macOS-262626?style=flat-square" alt="platforms" />
+  <img src="https://img.shields.io/badge/Network-Zero--Leak%20Fail--Closed-10a37f?style=flat-square" alt="network" />
+  <img src="https://img.shields.io/badge/License-MIT-737373?style=flat-square" alt="license" />
 </p>
 
 <p align="center">
@@ -98,6 +103,20 @@
 - **Dry-Run 预览与快照级无损一键修复**：修复前可预览完整 Shell 脚本；点击 **「一键对齐修复全部不一致项（自动创建回滚快照）」** 后，系统先在 `/var/backups/haizhu-claude-vm/<snapshot-id>/` 自动备份原始系统配置并生成 `restore.sh`，再将时区、Locale、字体、IPv6 防漏等一键对齐至目标出口国家，随时支持一键无损回滚。
 
 ![自有 SSH 云服务器 Claude 部署与 14 项环境体检一键修复](docs/screenshots/06-ssh-audit-remediation.png)
+
+---
+
+### 7. 类 ChatGPT 极简三主题一键切换（纯白 / 浅色 / 深色）
+
+全新设计原创极简几何 **「海珠隔离魔盒」Logo**（120° 互锁等距六边形沙盒立方体包裹悬浮珍珠内核，同步覆盖 macOS `.icns`、Windows 多分辨率 `.ico`、Linux 图标与 Web Favicon），并内置三套类 ChatGPT 对话前端配色方案，可在 **首次引导页顶栏、魔盒中心右上角及主侧边栏左下角** 一键实时切换并持久化保存：
+
+- **浅色模式（默认 · `chatgpt`）**：纯白主画布（`#FFFFFF`）+ 柔和浅灰侧栏（`#F9F9F9`）+ 炭黑胶囊主按钮（`#0D0D0D`）。
+- **纯白极简（`pure-white`）**：主画布与侧边栏全域纯白（`#FFFFFF`），仅以极细分割线（`#EBEBEB`）建立层级。
+- **深色模式（`chatgpt dark`）**：经典 ChatGPT 炭黑主画布（`#212121`）+ 深黑侧栏（`#171717`）+ 纯白胶囊主按钮（`#FFFFFF`）。
+
+| 纯白极简背景（`#FFFFFF` 全域纯白） | ChatGPT 深色模式（`#212121` / `#171717`） |
+| :---: | :---: |
+| ![纯白极简主题](docs/screenshots/08-pure-white-mode.png) | ![ChatGPT 深色主题](docs/screenshots/07-dark-mode-studio.png) |
 
 ---
 

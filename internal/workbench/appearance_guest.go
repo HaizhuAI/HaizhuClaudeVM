@@ -32,6 +32,8 @@ func loadSavedAppearance(profile string) (Appearance, bool, error) {
 	if err != nil {
 		return a, false, errors.New("无法读取已保存的外观设置")
 	}
+	a.Light.Colors = nil
+	a.Dark.Colors = nil
 	if err = json.Unmarshal(b, &a); err != nil {
 		return a, false, errors.New("无法读取已保存的外观设置")
 	}

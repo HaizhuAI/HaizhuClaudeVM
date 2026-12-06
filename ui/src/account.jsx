@@ -26,6 +26,7 @@ import { TokenUsagePanel } from "./token-usage.jsx";
 import { translate, useTranslation } from "./interface-language.mjs";
 import { localizeBackendMessage } from "./backend-message.mjs";
 import { LanguageSettings } from "./language-settings";
+import { ThemeQuickSwitch } from "./theme-quick-switch";
 
 const AccountContext = createContext(null);
 export const useAccount = () => useContext(AccountContext);
@@ -277,9 +278,12 @@ export function AccountGate({ children }) {
       <header className="account-gate-header">
         <div className="account-brand">
           <img src={logo} alt="" />
-          Cage
+          HaizhuClaudeVM
         </div>
-        <div className="startup-language-slot"><LanguageSettings compact /></div>
+        <div className="startup-language-slot" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <ThemeQuickSwitch />
+          <LanguageSettings compact />
+        </div>
       </header>
       <section
         className="account-entry"

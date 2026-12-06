@@ -119,7 +119,7 @@ test("invalid theme files are rejected before any mutation", () => {
   reject((data) => {
     data.mode = "dark";
   });
-  assert.equal(defaultAppearance.lightTheme.accent, "#339cff");
+  assert.equal(defaultAppearance.lightTheme.accent, "#0d0d0d");
 });
 
 test("all built-in palettes produce valid, independently editable theme documents", async () => {

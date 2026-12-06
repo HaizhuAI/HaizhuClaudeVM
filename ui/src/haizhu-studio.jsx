@@ -21,6 +21,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { api } from "./api";
+import { ThemeQuickSwitch } from "./theme-quick-switch";
+import logo from "./logo.png";
 import "./haizhu-studio.css";
 
 function SSHWebTerminal({ hostId, onClose }) {
@@ -202,21 +204,26 @@ export function HaizhuStudio({ onBack }) {
   return (
     <div className="hz-studio">
       <section className="hz-hero">
-        <div>
-          <h2>
-            HaizhuClaudeVM 魔盒管理中心
-            <span className="hz-badge">v{dash?.version || "1.0.10bate"}</span>
-            {dash?.capabilities?.qemu_available ? (
-              <span className="hz-badge ok">QEMU 就绪 ({dash.capabilities.accel?.toUpperCase()})</span>
-            ) : (
-              <span className="hz-badge warn">QEMU 未检测到 (仅配置生成与远程 SSH 模式)</span>
-            )}
-          </h2>
-          <small style={{ color: "var(--muted)" }}>
-            基于 Claude-Cage 深度定制 · 全球多国纯净版 Linux / Windows 系统镜像自动拉取安装 · 出口 IP 原生语言/时区/字体 100% 契合 · 零泄露虚拟网卡 (`restrict=on`) · SSH 服务器 14 项指纹检测与快照级一键修复
-          </small>
+        <div className="hz-hero-lead">
+          <img className="hz-hero-logo" src={logo} alt="HaizhuClaudeVM" />
+          <div>
+            <h2>HaizhuClaudeVM 魔盒管理中心</h2>
+            <p className="hz-hero-meta">
+              <span>v{dash?.version || "1.0.10bate"}</span>
+              <span aria-hidden="true">·</span>
+              <span className={dash?.capabilities?.qemu_available ? "hz-meta-ok" : "hz-meta-warn"}>
+                {dash?.capabilities?.qemu_available
+                  ? `QEMU 就绪 (${dash.capabilities.accel?.toUpperCase()})`
+                  : "QEMU 未检测到（配置生成与远程 SSH 模式）"}
+              </span>
+            </p>
+            <p className="hz-hero-desc">
+              多国纯净版 Linux 与 Windows 隔离虚拟机、出口 IP 原生语言时区对齐、零泄露网络及 SSH 14 项指纹审计修复。
+            </p>
+          </div>
         </div>
         <div className="hz-actions">
+          <ThemeQuickSwitch />
           <button type="button" className="hz-btn" onClick={refreshAll} disabled={busy}>
             <RefreshCw size={14} /> 刷新状态
           </button>
@@ -386,9 +393,9 @@ export function HaizhuStudio({ onBack }) {
                 <input type="checkbox" checked={boxForm.preinstall_claude} onChange={(e) => setBoxForm({ ...boxForm, preinstall_claude: e.target.checked })} />
                 首次启动自动通过代理预装 Node.js 与 Claude Code CLI
               </label>
-              <label style={{ fontSize: 12.5, display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <label style={{ fontSize: 13, display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <input type="checkbox" checked={boxForm.fail_closed} onChange={(e) => setBoxForm({ ...boxForm, fail_closed: e.target.checked })} />
-                启用 Fail-Closed 断流锁死保护 (`restrict=on`)
+                启用 Fail-Closed 断流锁死保护（<code>restrict=on</code>）
               </label>
               <button
                 type="button"
