@@ -50,4 +50,6 @@ Archive: $asset
 SHA-256: $checksum
 Release digest: https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/$version
 EOF
-"$directory/mihomo" -v
+if [[ "${CAGE_CORE_ARCH:-$(uname -m)}" == "$(uname -m)" ]]; then
+  "$directory/mihomo" -v
+fi

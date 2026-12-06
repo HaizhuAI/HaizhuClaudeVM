@@ -21,8 +21,7 @@ jobs:
           node-version: 24
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.26.x'
-          check-latest: true
+          go-version-file: tools/tailnet/go.mod
       - name: Build UI, Embedded Lima/Tailnet Assets, Linux amd64 & Windows amd64 Binaries
         run: node scripts/build-haizhu.mjs --cross-windows
       - name: Run UI Lint

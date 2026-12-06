@@ -13,6 +13,24 @@
 
 ---
 
+## 零、全平台客户端下载（Windows / macOS / Linux）
+
+前往 **[GitHub Releases (`v1.0.10bate`)](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/tag/v1.0.10bate)** 直接下载对应系统的开箱即用安装包：
+
+| 平台 | 架构 / 类型 | 安装包下载 | 包含组件与使用方式 |
+| :--- | :--- | :--- | :--- |
+| **Windows 10 / 11** | **x64 安装向导（推荐）** | [`HaizhuClaudeVM-1.0.10bate-windows-x64-setup.exe`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-windows-x64-setup.exe) | 内置原生 WebView2 桌面端、QEMU x86_64 运行时 + UEFI 固件、Mihomo 核心、OpenSSH 与 ConPTY，双击向导安装 |
+| **Windows 10 / 11** | x64 免安装便携版 | [`HaizhuClaudeVM-1.0.10bate-windows-x64-portable.zip`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-windows-x64-portable.zip) | 解压后直接双击 `HaizhuClaudeVM.exe`（或 `Cage.exe`）启动完整桌面端 |
+| **Windows 11 ARM** | ARM64 原生桌面便携版 | [`HaizhuClaudeVM-1.0.10bate-windows-arm64.zip`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-windows-arm64.zip) | 适配 Windows on ARM（骁龙 X 系列）原生 GUI 与后台服务 |
+| **macOS 14+** | **Apple Silicon (M1~M4) DMG** | [`HaizhuClaudeVM-1.0.10bate-macos-arm64.dmg`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-macos-arm64.dmg) | 原生 Swift Cocoa/WebKit 桌面端 + Apple `Virtualization.framework` + Mihomo，拖入 `Applications` 即可（附 [`.app.zip`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-macos-arm64-app.zip)） |
+| **macOS 14+** | **Intel Mac (x86_64) DMG** | [`HaizhuClaudeVM-1.0.10bate-macos-x64.dmg`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-macos-x64.dmg) | Intel 芯片 Mac 原生桌面端 DMG 镜像安装包（附 [`.app.zip`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-macos-x64-app.zip)） |
+| **Linux (Ubuntu/Debian)** | **x86_64 桌面安装包 (`.deb`)** | [`HaizhuClaudeVM-1.0.10bate-linux-amd64.deb`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-linux-amd64.deb) | `sudo apt install ./HaizhuClaudeVM-1.0.10bate-linux-amd64.deb`，含 GTK3/WebKit2GTK 原生桌面端 `cage-desktop` 与 `haizhu-vm` CLI |
+| **Linux 通用** | x86_64 / ARM64 便携包 | [`linux-amd64.tar.gz`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-linux-amd64.tar.gz) · [`linux-arm64.tar.gz`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/HaizhuClaudeVM-1.0.10bate-linux-arm64.tar.gz) | 解压后运行 `./start-desktop.sh` 启动桌面端，或 `./haizhu-vm workbench` 启动 Web 控制台 |
+
+> **完整性校验**：所有安装包均附带 SHA-256 签名清单 [`SHA256SUMS.txt`](https://github.com/HaizhuAI/HaizhuClaudeVM/releases/download/v1.0.10bate/SHA256SUMS.txt)。macOS 首次启动如提示未公证，执行 `sudo xattr -rd com.apple.quarantine /Applications/HaizhuClaudeVM.app` 即可放行。
+
+---
+
 ## 一、项目定位与核心能力
 
 **HaizhuClaudeVM** 是在开源项目 **[Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage)** 轻量化零泄露虚拟机架构基础上，融合 **AdsPower 多环境指纹浏览器** 的独立环境矩阵思想与 **QEMU / Lima 跨平台虚拟化技术** 深度魔改定制而成的 **Claude 多账号隔离沙盒与远程服务器环境治理系统**（初始版本：`1.0.10bate`）。

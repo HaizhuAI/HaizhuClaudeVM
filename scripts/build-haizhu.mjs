@@ -186,8 +186,14 @@ if (process.platform === "win32") {
     ["build", "-trimpath", "-tags", baseTags, "-ldflags", ldflags, "-o", "_output/bin/cage", "./cmd/cage"],
     { env: { ...process.env, CGO_ENABLED: cgo } },
   );
+  if (process.platform === "darwin") {
+    run("codesign", ["-f", "--entitlements", "third_party/lima/vz.entitlements", "-s", "-", "_output/bin/cage"]);
+  }
   fs.rmSync("_output/bin/haizhu-vm", { force: true });
   fs.copyFileSync("_output/bin/cage", "_output/bin/haizhu-vm");
+  if (process.platform === "darwin") {
+    run("codesign", ["-f", "--entitlements", "third_party/lima/vz.entitlements", "-s", "-", "_output/bin/haizhu-vm"]);
+  }
   run("_output/bin/cage", ["verify-vm-assets"]);
   run("_output/bin/cage", ["verify-web-assets"]);
 }

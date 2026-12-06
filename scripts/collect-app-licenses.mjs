@@ -39,6 +39,9 @@ cpSync(join(root, "ui/.generated/novnc"), join(target, "novnc-source"), { recurs
 // differs with a custom GOMODCACHE. -buildvcs=false keeps source archives
 // without .git working while GOFLAGS stays cleared.
 const tailnetModules = new Map();
+execFileSync("go", ["mod", "download"], {
+  cwd: join(root, "tools/tailnet"), env: { ...process.env, GOFLAGS: "" }, stdio: "inherit",
+});
 const moduleFormat = '{{with .Module}}{{with .Replace}}{{.Dir}}{{else}}{{.Dir}}{{end}}{{"\\t"}}{{.Path}}{{"\\t"}}{{.Version}}{{end}}';
 for (const [os, arch] of [["linux", "amd64"], ["darwin", "arm64"], ["windows", "amd64"]]) {
   const lines = execFileSync("go", ["list", "-buildvcs=false", "-deps", "-f", moduleFormat, "."], {
