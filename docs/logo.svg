@@ -1,35 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" fill="none">
-  <defs>
-    <radialGradient id="hzBg" cx="32%" cy="22%" r="88%">
-      <stop offset="0%" stop-color="#222222" />
-      <stop offset="55%" stop-color="#111111" />
-      <stop offset="100%" stop-color="#080808" />
-    </radialGradient>
-    <linearGradient id="hzRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16" />
-    </linearGradient>
-    <radialGradient id="hzPearl" cx="38%" cy="34%" r="72%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="72%" stop-color="#F1F3F5" />
-      <stop offset="100%" stop-color="#D6DBE0" />
-    </radialGradient>
-    <radialGradient id="hzGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="24" y="24" width="976" height="976" rx="228" fill="url(#hzBg)" />
-  <rect x="30" y="30" width="964" height="964" rx="222" fill="none" stroke="url(#hzRim)" stroke-width="12" />
-  <!-- Soft ambient aura around central isolated pearl -->
-  <circle cx="512" cy="512" r="210" fill="url(#hzGlow)" />
-  <!-- Three 120-degree interlocking isometric VM sandbox ribbons -->
-  <g stroke="#FFFFFF" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M 338.24 308.32 L 459.35 238.40 Q 512.00 208.00 564.65 238.40 L 722.62 329.60 Q 775.27 360.00 744.93 377.52 L 648.83 433.00" />
-    <path d="M 775.27 463.36 L 775.27 603.20 Q 775.27 664.00 722.62 694.40 L 564.65 785.60 Q 512.00 816.00 512.00 780.96 L 512.00 670.00" />
-    <path d="M 422.49 764.32 L 301.38 694.40 Q 248.73 664.00 248.73 603.20 L 248.73 420.80 Q 248.73 360.00 279.07 377.52 L 375.17 433.00" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <rect x="24" y="24" width="976" height="976" rx="230" fill="#ffffff" />
+  <rect x="30" y="30" width="964" height="964" rx="224" fill="none" stroke="#e4e4e7" stroke-width="12" />
+  <g stroke="#0d0d0d" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 474.66 225.56 Q 512.00 204.00 549.34 225.56 L 741.39 336.44 Q 778.74 358.00 778.74 401.12 L 778.74 622.88 Q 778.74 666.00 741.39 687.56 L 549.34 798.44 Q 512.00 820.00 474.66 798.44 L 282.61 687.56 Q 245.26 666.00 245.26 622.88 L 245.26 401.12 Q 245.26 358.00 282.61 336.44 Z" />
+    <line x1="770.08" y1="363.00" x2="607.26" y2="457.00" />
+    <line x1="512.00" y1="810.00" x2="512.00" y2="622.00" />
+    <line x1="253.92" y1="363.00" x2="416.74" y2="457.00" />
+    <circle cx="512" cy="512" r="108" />
   </g>
-  <!-- Central Haizhu Pearl (isolated zero-leak AI core) -->
-  <circle cx="512" cy="512" r="82" fill="url(#hzPearl)" />
 </svg>

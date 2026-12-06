@@ -34,11 +34,10 @@
 }
 
 .hz-hero-logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
   flex: none;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .hz-hero h2 {

@@ -760,12 +760,31 @@ button.primary:hover:not(:disabled) {
   background: var(--paper);
   background-image: none;
 }
-:root[data-preset="chatgpt"] .home-logo,
-:root[data-preset="pure-white"] .home-logo,
-.sidebar-brand img,
+/* Transparent pure monoline logo: floats directly on light canvas, flips crisp white on dark */
+.brand-logo,
+.welcome-logo,
+.environment-logo,
+.sidebar-expand-logo,
+.account-brand img,
+.account-welcome-logo,
 .initialization-brand img,
-.account-brand img {
-  border-radius: 22%;
+.hz-hero-logo,
+.brand-mark {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  object-fit: contain;
+}
+:root[data-theme="dark"] .brand-logo,
+:root[data-theme="dark"] .welcome-logo,
+:root[data-theme="dark"] .environment-logo,
+:root[data-theme="dark"] .sidebar-expand-logo,
+:root[data-theme="dark"] .account-brand img,
+:root[data-theme="dark"] .account-welcome-logo,
+:root[data-theme="dark"] .initialization-brand img,
+:root[data-theme="dark"] .hz-hero-logo,
+:root[data-theme="dark"] .brand-mark {
+  filter: invert(1) brightness(0.94);
 }
 :root[data-preset="chatgpt"] .home-card,
 :root[data-preset="pure-white"] .home-card,
