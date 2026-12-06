@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
-  <rect x="24" y="24" width="976" height="976" rx="230" fill="#ffffff" />
-  <rect x="30" y="30" width="964" height="964" rx="224" fill="none" stroke="#e4e4e7" stroke-width="12" />
-  <g stroke="#0d0d0d" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M 474.66 225.56 Q 512.00 204.00 549.34 225.56 L 741.39 336.44 Q 778.74 358.00 778.74 401.12 L 778.74 622.88 Q 778.74 666.00 741.39 687.56 L 549.34 798.44 Q 512.00 820.00 474.66 798.44 L 282.61 687.56 Q 245.26 666.00 245.26 622.88 L 245.26 401.12 Q 245.26 358.00 282.61 336.44 Z" />
-    <line x1="770.08" y1="363.00" x2="607.26" y2="457.00" />
-    <line x1="512.00" y1="810.00" x2="512.00" y2="622.00" />
-    <line x1="253.92" y1="363.00" x2="416.74" y2="457.00" />
-    <circle cx="512" cy="512" r="108" />
+  <rect x="0" y="0" width="1024" height="1024" fill="#ffffff" />
+  <rect x="8" y="8" width="1008" height="1008" fill="none" stroke="#e4e4e7" stroke-width="16" />
+  <g stroke="#0d0d0d" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt" fill="none">
+    <rect x="212" y="212" width="600" height="600" />
+    <polyline points="212,380 392,380 392,667" />
+    <polyline points="812,644 632,644 632,357" />
+    <line x1="392" y1="512" x2="632" y2="512" />
   </g>
 </svg>

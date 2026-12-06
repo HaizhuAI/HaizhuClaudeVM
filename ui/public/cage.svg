@@ -3,11 +3,10 @@
     .m { stroke: #0d0d0d; }
     @media (prefers-color-scheme: dark) { .m { stroke: #f2f2f2; } }
   </style>
-  <g class="m" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M 461.08 121.40 Q 512.00 92.00 562.92 121.40 L 824.81 272.60 Q 875.73 302.00 875.73 360.80 L 875.73 663.20 Q 875.73 722.00 824.81 751.40 L 562.92 902.60 Q 512.00 932.00 461.08 902.60 L 199.19 751.40 Q 148.27 722.00 148.27 663.20 L 148.27 360.80 Q 148.27 302.00 199.19 272.60 Z" />
-    <line x1="867.07" y1="307.00" x2="641.90" y2="437.00" />
-    <line x1="512.00" y1="922.00" x2="512.00" y2="662.00" />
-    <line x1="156.93" y1="307.00" x2="382.10" y2="437.00" />
-    <circle cx="512" cy="512" r="148" />
+  <g class="m" stroke-width="68" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt" fill="none">
+    <rect x="96" y="96" width="832" height="832" />
+    <polyline points="96,329 346,329 346,729" />
+    <polyline points="928,695 678,695 678,295" />
+    <line x1="346" y1="512" x2="678" y2="512" />
   </g>
 </svg>
