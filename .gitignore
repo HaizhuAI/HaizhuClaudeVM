@@ -1,0 +1,42 @@
+# Binaries & build outputs
+/bin/
+/dist/
+/build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+
+# Runtime data & secrets (never commit!)
+.haizhu-data/
+data/
+bundles/
+*.key
+*.pem
+*.db
+*.sqlite
+vault.json
+master.key
+.env
+.env.*
+
+# Embedded web build artifact (placeholder index.html is tracked)
+web/dist/*
+!web/dist/.gitkeep
+
+# Frontend dependencies
+web/node_modules/
+web/.vite/
+npm-debug.log*
+pnpm-debug.log*
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

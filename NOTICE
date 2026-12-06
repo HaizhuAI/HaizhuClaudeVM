@@ -1,0 +1,24 @@
+HaizhuClaudeVM
+Copyright (c) 2026 HaizhuAI / HaizhuClaudeVM contributors (MIT, see LICENSE)
+
+Architectural Inspiration & Third-Party Acknowledgments
+=======================================================
+
+1. Claude Cage (https://github.com/Lee-xeo/Claude-Cage)
+   Copyright (c) 2026 Claude Cage contributors (MIT License)
+   Copyright (c) 2026 Sylvain Zimmer / agent-vm (MIT License)
+   HaizhuClaudeVM draws architectural inspiration from Claude Cage's lightweight
+   isolated VM approach, Fail-Closed egress gate, exit-country validation,
+   guest hardware/display profile separation, and remote host management workflow.
+   All source code in HaizhuClaudeVM is independently implemented cleanly in Go
+   and React/TypeScript unless explicitly noted.
+
+2. Ecosystem & Optional Runtime Cores (invoked as external executables, not vendored)
+   - Mihomo / Clash Meta (GPL-3.0): https://github.com/MetaCubeX/mihomo
+   - sing-box (GPL-3.0): https://github.com/SagerNet/sing-box
+   - Lima (Apache-2.0): https://github.com/lima-vm/lima
+   - QEMU (GPL-2.0): https://www.qemu.org/
+   - Docker / Podman (Apache-2.0)
+   - xterm.js (MIT): https://xtermjs.org/
+   - Lucide Icons (ISC): https://lucide.dev/
+   - React / Vite / Tailwind CSS (MIT)
